@@ -1,14 +1,3 @@
-"""Pre-process a raw pulse recording and draw a cleaner graph (command-line version).
-
-The processing itself lives in pulse_core.py, which the website (app.py) also uses.
-The raw data is never changed. The graph shows the raw signal in grey and the
-filtered signal on top, and the title says the signal is filtered.
-
-Usage:
-    python process_pulse.py pulse_raw.csv
-    python process_pulse.py pulse_raw.csv --start 10 --end 40
-"""
-
 import argparse
 
 import matplotlib.pyplot as plt

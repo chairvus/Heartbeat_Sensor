@@ -1,20 +1,3 @@
-"""Receiver: accepts recordings sent by the ESP32 over Wi-Fi and saves them in data/.
-
-Run (in its own terminal, next to the website):
-    python3 receiver.py
-
-The ESP32 sends a recording in three kinds of requests:
-    POST /start          -> the receiver makes a new file and answers with its name
-    POST /chunk/<name>   -> the receiver appends the lines in the request body
-    POST /finish/<name>  -> the receiver renames the file so the website can see it
-
-While a recording is arriving it is called <name>.part, so the website never opens
-a half-finished file.
-
-Every request must carry the header  X-Token  with the same word as TOKEN below.
-Keep this word private. It stops other devices on the network from writing files.
-"""
-
 import os
 import re
 import time

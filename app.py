@@ -1,10 +1,3 @@
-"""Pulse Monitor website.
-
-Run:   streamlit run app.py
-Then open the Local URL (this computer) or the Network URL (Android phone on the
-same Wi-Fi) that Streamlit prints in the terminal.
-"""
-
 from pathlib import Path
 
 import numpy as np

@@ -1,16 +1,3 @@
-# main.py for the ESP32: record the pulse sensor, then send the recording to the laptop.
-#
-# Press the BOOT button on the board to start a recording. The steps are:
-#   1. countdown (get your finger on the sensor)
-#   2. record to pulse_raw.csv on the flash, with Wi-Fi OFF (same conditions as your
-#      earlier recordings, so the signal is not disturbed by Wi-Fi)
-#   3. turn Wi-Fi on, send the file to the laptop (receiver.py), turn Wi-Fi off
-#   4. wait for the next press of the BOOT button
-#
-# LED: on while recording. After sending: 3 short blinks = sent, many fast blinks =
-# sending failed (the recording is still in pulse_raw.csv on the board).
-#
-# Needs config.py on the board (copy config_example.py and fill it in).
 from machine import ADC, Pin
 import network
 import os
