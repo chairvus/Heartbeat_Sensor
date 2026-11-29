@@ -1,4 +1,19 @@
-__pycache__/
-.env
+# Secrets: Wi-Fi password, laptop address, and token. Never commit these.
 config.py
+esp32/config.py
+
+# Recordings are health-related data
 data/
+
+# Output of process_pulse.py
+pulse_processed.csv
+pulse_processed.png
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# macOS
+.DS_Store
