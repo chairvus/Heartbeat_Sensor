@@ -10,7 +10,7 @@ except ImportError:
 
 import config
 
-DURATION_S = 30  # how long to record, in seconds
+DURATION_S = 10  # how long to record, in seconds
 SAMPLE_MS = 10  # one sample every 10 ms = 100 samples per second
 FILE = "pulse_raw.csv"
 COUNTDOWN_S = 3  # time to get ready before recording starts
