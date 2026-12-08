@@ -24,25 +24,56 @@ def delete_files(paths):
     for p in paths:
         p.unlink(missing_ok=True)
     st.session_state["sure_delete"] = False
+    st.session_state.pop("chosen_csv", None)
+
+
+def get_saved_csvs():
+    """Return saved CSV recordings sorted newest first."""
+    if not DATA_DIR.exists():
+        return []
+    found = []
+    for p in DATA_DIR.glob("*.csv"):
+        try:
+            found.append((p.stat().st_mtime, p))
+        except FileNotFoundError:  # deleted between listing and reading
+            pass
+    return [p for _, p in sorted(found, key=lambda x: x[0], reverse=True)]
+
+
+@st.fragment(run_every=2)
+def watch_data_dir():
+    """Poll the data folder and rerun the page when a new recording arrives."""
+    files = get_saved_csvs()
+    latest = files[0].stat().st_mtime if files else None
+    if latest != st.session_state.get("_latest_csv_mtime"):
+        st.session_state["_latest_csv_mtime"] = latest
+        if files:
+            st.session_state["chosen_csv"] = files[0]
+        else:
+            st.session_state.pop("chosen_csv", None)
+        st.rerun()
 
 
 # ---------- Sidebar: choose the recording ----------
 st.sidebar.header("Recording")
 upload = st.sidebar.file_uploader("Upload a CSV (columns: ms,value)", type="csv")
-saved = (
-    sorted(DATA_DIR.glob("*.csv"), key=lambda p: p.stat().st_mtime, reverse=True)
-    if DATA_DIR.exists()
-    else []
+saved = get_saved_csvs()
+st.session_state.setdefault(
+    "_latest_csv_mtime", saved[0].stat().st_mtime if saved else None
 )
 
 if upload is not None:
     upload.seek(0)
     source, name = upload, upload.name
 elif saved:
+    watch_data_dir()
+    if st.session_state.get("chosen_csv") not in saved:
+        st.session_state["chosen_csv"] = saved[0]
     chosen = st.sidebar.selectbox(
         "...or pick one from the data folder (newest first)",
         saved,
         format_func=lambda p: p.name,
+        key="chosen_csv",
     )
     st.sidebar.button("Refresh list")  # clicking reruns the page and rescans the folder
     with st.sidebar.expander("Delete recordings"):
@@ -62,6 +93,7 @@ elif saved:
         )
     source, name = chosen, chosen.name
 else:
+    watch_data_dir()
     st.info("Upload a CSV recorded by the ESP32, or put CSV files in the data folder.")
     st.stop()
 
